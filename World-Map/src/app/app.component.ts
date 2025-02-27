@@ -1,14 +1,20 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import {WorldComponent} from "./World/world.component";
+import {GetCountryDataService} from "./get-country-data.service";
 
 @Component({
+  imports: [WorldComponent],
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, WorldComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
   title = 'World-Map';
+  constructor(private countryService: GetCountryDataService) {}
+
+  getCountryDetails(event:any) {
+    this.countryService.getCountryInformation(event.mouseover).subscribe(data => {
+    });
+  }
 }

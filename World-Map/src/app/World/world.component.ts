@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 
 @Component({
   selector: 'app-world',
@@ -7,6 +7,16 @@ import { Component } from '@angular/core';
   templateUrl: './world.component.html',
   styleUrl: './world.component.css'
 })
-export class WorldComponent {
+export class WorldComponent implements OnInit {
 
+  @Input() countryId!: string;
+  @Input() countryIncome!: string;
+  @Input() countryCapital!: string;
+  @Input() countryLongitude!: string;
+  @Input() countryLatitude!: string;
+  @Input() countryRegion!: string;
+
+  constructor() { }
+
+  ngOnInit(): void { }
 }
