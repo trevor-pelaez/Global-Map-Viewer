@@ -24,15 +24,23 @@ export class WorldComponent implements OnInit {
 
   ngOnInit(): void { }
 
-  getCountryDetails(event:any) {
+  async getCountryDetails(event:any) {
     if (event.target.tagName === 'path') {
-      this.countryService.getCountryInformation(event.target.id).subscribe(response =>{ this.data = response[1][0]});
+      await this.countryService.getCountryInformation(event.target.id).then(response =>{ this.data = response[1][0]});
+      console.log(this.data);
       this.countryId = this.data.name;
       this.countryIncome = this.data.incomeLevel.value;
       this.countryCapital = this.data.capitalCity;
       this.countryLongitude = this.data.longitude;
       this.countryLatitude = this.data.latitude;
       this.countryRegion = this.data.region.value;
+    } else{
+      this.countryId = '';
+      this.countryIncome = '';
+      this.countryCapital = '';
+      this.countryLongitude = '';
+      this.countryLatitude = '';
+      this.countryRegion = '';
     }
   }
 }

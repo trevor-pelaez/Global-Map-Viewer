@@ -13,8 +13,8 @@ export class AppComponent {
   title = 'World Map';
   constructor(private countryService: GetCountryDataService) {}
 
-  getCountryDetails(event:any) {
-    this.countryService.getCountryInformation(event.mouseover).subscribe(data => {
-    });
-  }
+  // getCountryDetails(event:any) {
+  //   this.countryService.getCountryInformation(event.click).subscribe(data => {
+  //   });
+  // }
 }

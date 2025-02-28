@@ -14,9 +14,9 @@ export class GetCountryDataService {
 
 
 
-  getCountryInformation(countryId: string): Observable<any> {
+  async getCountryInformation(countryId: string): Promise<any> {
     const apiUrl = `https:///api.worldbank.org/v2/country/${countryId}?format=json`;
-    return this.http.get(apiUrl);
+    return await this.http.get(apiUrl).toPromise();
 
   }
 
