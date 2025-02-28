@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { WorldComponent } from './World/world.component';
 
 
+
 export const routes: Routes = [
   {path: 'home', component: WorldComponent}
 ];

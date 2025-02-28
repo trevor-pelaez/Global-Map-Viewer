@@ -10,7 +10,7 @@ import {GetCountryDataService} from "./get-country-data.service";
   templateUrl: './app.component.html'
 })
 export class AppComponent {
-  title = 'World-Map';
+  title = 'World Map';
   constructor(private countryService: GetCountryDataService) {}
 
   getCountryDetails(event:any) {
