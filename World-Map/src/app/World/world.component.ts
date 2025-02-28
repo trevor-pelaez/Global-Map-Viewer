@@ -11,6 +11,8 @@ import {GetCountryDataService} from "../get-country-data.service";
 })
 export class WorldComponent implements OnInit {
 
+  data:any;
+
   @Input() countryId!: string;
   @Input() countryIncome!: string;
   @Input() countryCapital!: string;
@@ -24,9 +26,13 @@ export class WorldComponent implements OnInit {
 
   getCountryDetails(event:any) {
     if (event.target.tagName === 'path') {
-      console.log(event.target);
+      this.countryService.getCountryInformation(event.target.id).subscribe(response =>{ this.data = response[1][0]});
+      this.countryId = this.data.name;
+      this.countryIncome = this.data.incomeLevel.value;
+      this.countryCapital = this.data.capitalCity;
+      this.countryLongitude = this.data.longitude;
+      this.countryLatitude = this.data.latitude;
+      this.countryRegion = this.data.region.value;
     }
-    this.countryService.getCountryInformation(event.target.id).subscribe(data => {
-    });
   }
 }
